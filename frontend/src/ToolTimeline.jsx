@@ -33,28 +33,28 @@ function ToolRow({ t }) {
   );
 }
 
-// export default function ToolTimeline({ tools, reasoning }) {
-//   return (
-//     <section className="timeline">
-//       <h3>Tool activity</h3>
-//       {tools.length === 0 && (
-//         <p className="timeline__empty">No tool calls yet.</p>
-//       )}
-//       <ul className="timeline__list">
-//         {tools.map((t) => (
-//           <ToolRow key={t.id} t={t} />
-//         ))}
-//       </ul>
-//       {reasoning.length > 0 && (
-//         <details className="reasoning">
-//           <summary>Debug ({reasoning.length})</summary>
-//           <ul>
-//             {reasoning.map((r, i) => (
-//               <li key={i}>{r}</li>
-//             ))}
-//           </ul>
-//         </details>
-//       )}
-//     </section>
-//   );
-// }
+export default function ToolTimeline({ tools, reasoning }) {
+  return (
+    <section className="timeline">
+      <h3>Tool activity</h3>
+      {tools.length === 0 && (
+        <p className="timeline__empty">No tool calls yet.</p>
+      )}
+      <ul className="timeline__list">
+        {tools.map((t) => (
+          <ToolRow key={t.id} t={t} />
+        ))}
+      </ul>
+      {reasoning.length > 0 && (
+        <details className="reasoning">
+          <summary>Debug ({reasoning.length})</summary>
+          <ul>
+            {reasoning.map((r, i) => (
+              <li key={i}>{r}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
+  );
+}
